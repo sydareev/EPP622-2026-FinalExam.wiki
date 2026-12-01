@@ -257,4 +257,4 @@ STAR also generated a `Log.final.out` file for each sample containing alignment 
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/`
 
-All six samples produced nonempty BAM files of relatively similar sizes, and all six final alignment reports were present. However, BAM file size alone is not sufficient to evaluate alignment quality. The STAR alignment statistics and additional mapping quality assessments will be examined in the next section.
+All six BAM files and final alignment reports were present. I examined the mapping statistics on Page 04 to further assess alignment quality.
