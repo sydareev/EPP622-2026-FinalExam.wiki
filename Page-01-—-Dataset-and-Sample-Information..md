@@ -4,7 +4,7 @@ Welcome to the EPP622-2026-FinalExam wiki!
 
 ## Setup
 
-For this exam, I selected Option 1, which involves working through an RNA-seq analysis pipeline to identify differentially expressed genes in *Arabidopsis thaliana* in response to cold stress.
+For this exam, I selected Option 1 and used RNA-seq data to identify genes that were differentially expressed in response to cold stress in Arabidopsis thaliana.
 
 The dataset consists of six paired-end sequencing samples, with three biological replicates at each of two time points (0h and 3h). The 0h samples are used as the reference condition for differential gene expression analysis.
 
@@ -117,7 +117,3 @@ cat /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/data_summary
 `/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff`
 
 According to the README provided with the reference files, the modified GFF replaces question marks (?) in several strandedness fields with periods (.). This modification was necessary for compatibility with read counting tools such as featureCounts and HTSeq.
-
-## Analysis Objective
-
-The objective of this analysis is to identify genes that are differentially expressed in response to cold stress by comparing the 3h samples against the 0h control samples. Functional enrichment analysis will then be used to investigate the biological processes and pathways associated with these changes in gene expression.
