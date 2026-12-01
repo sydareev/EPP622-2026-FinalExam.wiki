@@ -34,6 +34,17 @@ featureCounts -v
 
 FeatureCounts version: 2.1.1
 
+## Environment Setup
+
+I installed Subread, which includes featureCounts, within the existing `rnaseq` Conda environment on November 19, 2026.
+
+```bash
+conda activate rnaseq
+conda install subread
+```
+
+featureCounts version 2.1.1 was installed through the Bioconda channel.
+
 In this version, the `-p` parameter identifies the input as paired-end sequencing data. Since `--countReadPairs` was not specified in the course-provided script, individual reads rather than paired-end fragments were counted. I retained the counting parameters provided in the course materials.
 
 ## Read Counting
