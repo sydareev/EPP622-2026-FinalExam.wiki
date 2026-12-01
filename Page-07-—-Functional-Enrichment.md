@@ -48,7 +48,7 @@ The `org.At.tair.db` package provides functional annotation information for *Ara
 
 ## Software Versions
 
-I verified the software versions using the following commands:
+I checked the software versions using the following commands:
 
 ```r
 R.version.string
@@ -100,11 +100,9 @@ head(df)
 
 The original gene identifiers contained a `gene-` prefix. For example, `gene-AT4G25480` was converted to `AT4G25480`.
 
-This modification allowed the gene identifiers to be recognized by the functional annotation databases.
-
 ## Construct Ranked Gene List
 
-I constructed a ranked list of genes using their log2 fold change values from the DESeq2 results.
+I ranked the genes by their log2 fold change values from the DESeq2 results.
 
 ```r
 # Create a list of log2 fold change values
@@ -126,7 +124,7 @@ gene_list = sort(gene_list, decreasing = TRUE)
 head(gene_list)
 ```
 
-The original results table contained 33,245 gene entries. Following the removal of missing log2 fold change values, 26,059 genes remained in the ranked gene list.
+The original results table contained 33,245 gene entries. After removing genes with missing log2 fold change values, 26,059 genes remained.
 
 ### Highest Positive Log2 Fold Change Values
 
@@ -141,13 +139,13 @@ The original results table contained 33,245 gene entries. Following the removal 
 
 Positive log2 fold change values indicate increased expression following cold treatment, while negative values indicate decreased expression.
 
-The ranked gene list was used for both GO and KEGG gene set enrichment analyses.
+I used this ranked gene list for both GO and KEGG gene set enrichment analyses.
 
 ## Gene Ontology Gene Set Enrichment Analysis
 
 I used the `gseGO()` function from clusterProfiler to identify GO terms associated with genes toward either end of the ranked gene list.
 
-Unlike overrepresentation analysis, gene set enrichment analysis does not require genes to meet an individual differential expression significance threshold before being included in the analysis.
+Unlike overrepresentation analysis, GSEA does not require genes to meet an individual differential expression significance threshold to be included.
 
 ```r
 gsea <- gseGO(geneList = gene_list,
@@ -174,13 +172,11 @@ gsea <- gseGO(geneList = gene_list,
 | OrgDb | org.At.tair.db | Arabidopsis functional annotation database |
 | pAdjustMethod | BH | Benjamini-Hochberg multiple testing correction |
 
-During the analysis, R reported a warning that approximately 8.15% of the values in the ranked gene list were tied. Genes with identical ranking values may be ordered arbitrarily, which could affect some enrichment results.
-
-I retained the original ranking method provided in the course workflow.
+R reported a warning that approximately 8.15% of the values in the ranked gene list were tied. Genes with identical ranking values may be ordered arbitrarily, which could affect some enrichment results. I retained the ranking method provided in the course workflow.
 
 ## GO Enrichment Results
 
-I exported the GO enrichment results and subsequently imported the saved results table to examine the number of terms that remained significant after multiple testing correction.
+I examined the exported GO results to determine how many terms remained significant after multiple testing correction.
 
 ```r
 go_results <- read.csv("GO_GSEA_results.csv")
@@ -203,9 +199,7 @@ sum(go_results$p.adjust < 0.01 & go_results$NES < 0)
 | Significantly positively enriched terms | 17 |
 | Significantly negatively enriched terms | 2 |
 
-Although 108 GO terms were returned by the analysis, only 19 met the adjusted p-value threshold of 0.01.
-
-The normalized enrichment score (NES) indicates the direction and relative strength of enrichment. A positive NES indicates enrichment toward genes with positive log2 fold change values, while a negative NES indicates enrichment toward genes with negative log2 fold change values.
+The normalized enrichment score (NES) indicates the direction and relative strength of enrichment. A positive NES indicates enrichment toward the top of the ranked gene list, while a negative NES indicates enrichment toward the bottom.
 
 ### Positively Enriched GO Terms
 
@@ -251,8 +245,6 @@ head(go_negative[, c("ID", "Description",
 
 ## GO Enrichment Dot Plot
 
-I generated a dot plot to visualize positively and negatively enriched GO terms.
-
 ```r
 dotplot(gsea, showCategory=10, split=".sign") +
   facet_grid(.~.sign)
@@ -278,7 +270,7 @@ Output:
 
 ## GO Enrichment Ridge Plot
 
-I also generated a ridge plot to examine the distribution of log2 fold change values for genes contributing to selected GO terms.
+I generated a ridge plot to examine the distribution of log2 fold change values for genes contributing to selected GO terms.
 
 ```r
 ridgeplot(gsea) + labs(x = "enrichment distribution")
@@ -298,22 +290,15 @@ Output:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/04_go/GO_ridgeplot.png`
 
-## Overview
-
-Following differential gene expression analysis, I performed functional enrichment analysis to investigate the biological processes and pathways associated with changes in gene expression following cold treatment in *Arabidopsis thaliana*.
-
-I performed Gene Ontology (GO) gene set enrichment analysis, Kyoto Encyclopedia of Genes and Genomes (KEGG) overrepresentation analysis, and KEGG gene set enrichment analysis. I also used Pathview to visualize changes in gene expression within a selected KEGG pathway.
-
-These analyses were performed to better understand the biological significance of the differential expression results rather than only identifying individual differentially expressed genes.
+### Limitation
 
 One limitation of this analysis is that the 0h samples were compared to samples exposed to three hours of cold treatment without a time-matched untreated control. Because of this, I cannot completely distinguish changes in gene expression caused by cold treatment from those associated with the time elapsed between sample collections. This is particularly relevant to the enrichment of GO terms associated with circadian rhythm.
 
-
 ## KEGG Pathway Overrepresentation Analysis
 
-In addition to GO enrichment, I performed KEGG pathway overrepresentation analysis to identify biological pathways containing a greater proportion of strongly differentially expressed genes than expected based on the KEGG annotation background.
+I performed KEGG overrepresentation analysis to identify pathways containing more strongly differentially expressed genes than expected based on the KEGG annotation background.
 
-Unlike gene set enrichment analysis, the overrepresentation analysis was performed using a subset of genes that met both a statistical significance threshold and a minimum absolute log2 fold change threshold.
+Unlike GSEA, this analysis used only genes that met both an adjusted p-value threshold and a minimum absolute log2 fold change threshold.
 
 ### Identify KEGG Organism
 
@@ -346,11 +331,9 @@ length(gene)
 
 The absolute log2 fold change threshold corresponds to a greater than fourfold difference in expression between treatments.
 
-A total of 568 genes met both filtering criteria.
+A total of 568 genes met both criteria. I also confirmed that AT4G25480, the gene examined in the individual gene expression plot on Page 06, was included in this subset.
 
-I also confirmed that AT4G25480, the strongly upregulated gene examined during the DESeq2 analysis, was included in this subset.
-
-These filtering criteria were more restrictive than those used to identify the original 8,130 significantly differentially expressed genes.
+These criteria were more restrictive than those used to identify the original 8,130 significant DEGs.
 
 ### Perform KEGG Overrepresentation Analysis
 
@@ -363,7 +346,7 @@ kk <- enrichKEGG(gene,
 head(kk)
 ```
 
-I examined the pathways using the KEGG database.
+I examined both pathways using the KEGG database.
 
 ```r
 # Plant hormone signal transduction
@@ -375,8 +358,6 @@ browseKEGG(kk, 'ath04626')
 
 ### KEGG Overrepresentation Results
 
-I imported the exported KEGG results and examined the pathway identifiers, descriptions, gene ratios, background ratios, adjusted p-values, and gene counts.
-
 ```r
 kegg_results <- read.csv("KEGG_enrichment_results.csv")
 
@@ -385,11 +366,9 @@ kegg_results[, c("ID", "Description", "GeneRatio",
 ```
 
 | KEGG ID | Pathway | Gene Ratio | Background Ratio | Adjusted P-value | Count |
-|---|---|---:|---:|---:|---:|
+|---|---|---|---|---:|---:|
 | ath04075 | Plant hormone signal transduction | 19/64 | 434/6452 | 2.596958e-06 | 19 |
 | ath04626 | Plant-pathogen interaction | 10/64 | 220/6452 | 3.627148e-03 | 10 |
-
-Two KEGG pathways were significantly overrepresented at an adjusted p-value threshold of 0.05.
 
 Although 568 genes were supplied to the analysis, the reported gene ratio denominator was 64. This indicates that only 64 of the submitted genes were represented in the mapped query set used for the KEGG pathway analysis.
 
@@ -402,6 +381,7 @@ Plant hormone signal transduction was the most significantly overrepresented pat
 I found the overrepresentation of the plant-pathogen interaction pathway interesting because the plants were exposed to cold rather than a pathogen. There is some overlap between signaling mechanisms involved in biotic and abiotic stress responses, which could explain this result.
 
 Because this analysis included both upregulated and downregulated genes, I cannot determine whether either pathway was activated or suppressed overall.
+
 Pathway references:
 
 - [Plant hormone signal transduction (ath04075)](https://www.kegg.jp/pathway/ath04075)
@@ -413,9 +393,7 @@ Output:
 
 ## KEGG Gene Set Enrichment Analysis
 
-I also performed KEGG gene set enrichment analysis using the full ranked gene list.
-
-This allowed me to examine the direction of enrichment for KEGG pathways without restricting the analysis to genes that met the individual differential expression thresholds used in the overrepresentation analysis.
+I performed KEGG GSEA using the full ranked gene list to examine the direction of pathway enrichment without restricting the analysis to strongly differentially expressed genes.
 
 ```r
 kk2 <- gseKEGG(geneList = gene_list,
@@ -429,7 +407,7 @@ summary(as.data.frame(kk2))
 
 ### KEGG GSEA Results
 
-I examined the exported results to determine which pathways remained statistically significant after multiple testing correction.
+I examined the exported results to determine which pathways remained significant after multiple testing correction.
 
 ```r
 kegg_gsea_results <- read.csv("KEGG_GSEA_results.csv")
@@ -450,10 +428,6 @@ kegg_gsea_results[, c("ID", "Description",
 | Significant KEGG pathways (padj < 0.05) | 4 |
 | Significantly positively enriched pathways | 0 |
 | Significantly negatively enriched pathways | 4 |
-
-Of the 21 pathways returned, four remained statistically significant following multiple testing correction.
-
-All four statistically significant pathways had negative normalized enrichment scores.
 
 ### Significant KEGG Pathways
 
@@ -484,6 +458,7 @@ Several positively enriched pathways were displayed in the dot plot, but none me
 Plant-pathogen interaction was significant in the KEGG overrepresentation analysis but not in the GSEA. This may be due to the differences between the two methods, since overrepresentation analysis used a subset of strongly differentially expressed genes while GSEA used the full ranked gene list.
 
 The ribosome pathway was significant in the results table even though it was not displayed in the dot plot.
+
 Output files:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/04_go/KEGG_GSEA_results.csv`
@@ -492,7 +467,7 @@ Output files:
 
 ## Pathview Visualization
 
-I used Pathview to visualize the differential expression results within the plant hormone signal transduction pathway, which was the most significantly overrepresented pathway identified by the KEGG overrepresentation analysis.
+I selected the plant hormone signal transduction pathway for Pathview because it was the most significantly overrepresented pathway in my KEGG results.
 
 I retained the organism information included in the course workflow.
 
@@ -509,15 +484,13 @@ korg <- cbind("ktax.id" = "T00041",
               "uniprot" = "A0A178VXX1")
 ```
 
-I then supplied the ranked gene list to Pathview.
+I supplied the ranked gene list to Pathview.
 
 ```r
 pathview(gene.data = gene_list,
          pathway.id = "ath04075",
          species = "ath")
 ```
-
-The resulting figure displayed log2 fold change information on the KEGG plant hormone signal transduction pathway.
 
 ![Plant Hormone Signal Transduction Pathview](https://raw.githubusercontent.com/sydareev/EPP622-2026-FinalExam/main/ath04075.pathview.png)
 
@@ -530,6 +503,10 @@ The Pathview figure showed changes in gene expression across several hormone sig
 I found it particularly interesting that the CPK28 node was red because CPK28 was a major focus of the original study by Ding et al. (2022). However, increased gene expression does not necessarily indicate increased protein activity.
 
 The colors in the Pathview figure represent log2 fold changes rather than statistical significance. Some nodes may also represent multiple genes. Because the color scale ranges from -1 to +1, larger fold changes cannot be distinguished from one another beyond these limits.
+
+Original study:
+
+https://doi.org/10.1126/sciadv.abn7901
 
 ### Pathview Output Files
 
@@ -547,7 +524,7 @@ KEGG pathway XML file:
 
 ## Save Enrichment Results
 
-I exported the results of each enrichment analysis as a CSV file.
+I exported the results of each enrichment analysis as a CSV file before importing the saved tables for the result summaries above.
 
 ```r
 write.csv(as.data.frame(gsea), "GO_GSEA_results.csv")
@@ -571,7 +548,7 @@ write.csv(as.data.frame(kk2), "KEGG_GSEA_results.csv")
 
 ## Save Analysis Workspace and Command History
 
-I saved the R workspace and command history to preserve the objects and commands used during the functional enrichment analyses.
+I saved the R workspace and command history.
 
 ```r
 save.image("go_workspace.RData")
@@ -614,15 +591,15 @@ ggsave("KEGG_dotplot.png",
        width=12, height=10, dpi=300)
 ```
 
-The Pathview figure was automatically generated during the Pathview analysis.
+The Pathview figure was generated automatically during the Pathview analysis.
 
-I verified the saved files using R.
+I checked that the files were present using R.
 
 ```r
 list.files()
 ```
 
-I also verified the saved files and analysis script on ISAAC using MobaXterm.
+I also checked the output files and analysis script on ISAAC using MobaXterm.
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/sydareev/rnaseq/04_go
@@ -649,9 +626,7 @@ cat go_analysis.R
 | ath04075.png | 138 KB | Original KEGG pathway |
 | ath04075.xml | 47 KB | KEGG pathway data |
 
-I downloaded the four final functional enrichment figures using the MobaXterm SFTP file browser and uploaded them to the main branch of my GitHub repository.
-
-The figures are available at:
+I transferred the four functional enrichment figures from ISAAC using MobaXterm SFTP and uploaded them to the main branch of my GitHub repository:
 
 https://github.com/sydareev/EPP622-2026-FinalExam
 
@@ -659,6 +634,6 @@ https://github.com/sydareev/EPP622-2026-FinalExam
 
 The positive enrichment of genes associated with cold and temperature responses was consistent with what I expected from this experiment.
 
-I also found it interesting that both the GO and KEGG analyses identified negative enrichment of genes associated with sulfur metabolism and ribosome-related processes. The negative enrichment of DNA replication and ribosome-associated genes may indicate a shift away from growth-related processes during cold stress.
+I found it interesting that both GO and KEGG identified negative enrichment of genes associated with sulfur metabolism and ribosome-related processes. The negative enrichment of DNA replication and ribosome-associated genes may also indicate a shift away from growth-related processes during cold stress.
 
-These results suggest that cold treatment affected the expression of genes associated with both stress responses and normal growth. However, changes in gene expression alone are not sufficient to establish changes in protein activity, metabolism, or plant growth.
+Although these results provide information about the plant's transcriptional response to cold, further experimentation would be needed to determine how these changes affect metabolism, protein activity, and plant growth.
