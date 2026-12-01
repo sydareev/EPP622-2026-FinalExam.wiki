@@ -208,4 +208,4 @@ The mean insert size ranged from 293.5 to 300.2 bp and was consistent across bot
 
 MultiQC also reported an error rate of zero for all samples. I did not interpret this as evidence of error-free sequencing because the calculation depends on the alignment information available in the BAM files.
 
-Overall, the STAR and samtools statistics were consistent across biological replicates. I did not identify any samples that warranted exclusion based on these mapping statistics, so all six samples were retained for downstream read quantification and differential expression analysis.
+The STAR and samtools statistics were consistent across all six samples. I did not see any mapping issues that justified excluding a sample from further analysis.
