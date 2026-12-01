@@ -640,6 +640,53 @@ https://github.com/sydareev/EPP622-2026-FinalExam
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/03_deseq2/deseq2_code.Rhistory`
 
+## Identification of Cold-Responsive Genes
+
+To answer Question 1 of the final reflection, I examined the top 200 significantly differentially expressed genes, ranked by adjusted p-value and then by absolute log2 fold change.
+
+```r
+setwd("/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/03_deseq2")
+
+deg <- read.csv("star_featurecounts_sig_results.csv", row.names=1)
+
+top200 <- head(deg[order(deg$padj, -abs(deg$log2FoldChange)),], 200)
+
+top200[,c("log2FoldChange","padj")]
+```
+
+I then examined several known cold-responsive genes to determine their log2 fold changes, adjusted p-values, and whether they were among the top 200 differentially expressed genes.
+
+```r
+cold_genes <- c(
+    CBF1 = "AT4G25490",
+    CBF2 = "AT4G25470",
+    CBF3 = "AT4G25480",
+    COR15A = "AT2G42540",
+    COR15B = "AT2G42530",
+    COR47 = "AT1G20440",
+    COR78 = "AT5G52310",
+    COR8.5 = "AT2G23120",
+    KIN1 = "AT5G15960",
+    KIN2 = "AT5G15970",
+    ERD10 = "AT1G20450"
+)
+
+gene_ids <- paste0("gene-", cold_genes)
+
+cold_results <- data.frame(
+    Gene = names(cold_genes),
+    TAIR_ID = unname(cold_genes),
+    log2FoldChange = deg[gene_ids, "log2FoldChange"],
+    padj = deg[gene_ids, "padj"],
+    Rank = match(gene_ids, rownames(deg)),
+    In_Top200 = gene_ids %in% rownames(top200)
+)
+
+print(cold_results, row.names = FALSE)
+```
+
+The biological interpretation of these results is provided in Question 1 of the final reflection on Page 08.
+
 ## Summary
 
 The differential expression analysis identified 8,130 significantly differentially expressed genes following three hours of cold treatment. Of these genes, 4,286 were upregulated and 3,844 were downregulated.
