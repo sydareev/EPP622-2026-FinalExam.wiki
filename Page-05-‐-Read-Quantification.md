@@ -225,16 +225,9 @@ These percentages are based on the featureCounts summary totals rather than the 
 
 ### Interpretation
 
-More than 96% of the counts reported by featureCounts were successfully assigned to genes in all six samples. The assignment percentages were consistent across both treatment groups, with no obvious outliers.
+Over 96% of reads were assigned to genes in all six samples. Multimapping accounted for most of the unassigned reads, while less than 1% were unassigned due to a lack of features and less than 0.3% were unassigned due to ambiguity.
 
-Multimapping was the largest contributor to unassigned counts, accounting for approximately 2.5–2.8% of the total. This can occur when genes or genomic regions share similar sequences.
-
-Less than 1% of the counts in each sample were unassigned due to a lack of annotated features. This could occur when reads align to regions that are not represented by the selected features in the reference annotation.
-
-Less than 0.3% were unassigned due to ambiguity, indicating that relatively few reads overlapped multiple eligible genes without being assigned to a single gene.
-
-I did not identify any major concerns in the featureCounts results. The consistently high assignment percentages suggest that the reference annotation and counting parameters were suitable for this analysis, although high assignment rates alone do not establish that every read was assigned correctly. All six samples were retained for differential gene expression analysis.
-
+The assignment percentages were consistent across samples, and I did not identify any major concerns. All six samples were retained for differential expression analysis.
 ## Preparation for Differential Expression Analysis
 
 The individual featureCounts files were subsequently imported into R and combined into a single count matrix containing 33,245 gene entries and six sample columns.
