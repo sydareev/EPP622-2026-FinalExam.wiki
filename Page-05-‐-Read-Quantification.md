@@ -2,7 +2,7 @@
 
 ## Overview
 
-Following alignment and mapping quality assessment, I used featureCounts to determine the number of reads associated with each gene in the reference genome annotation. These counts were then used as input for differential gene expression analysis in DESeq2.
+Following alignment, I used featureCounts to determine the number of reads associated with each gene in the reference genome annotation. These counts were then used as input for differential gene expression analysis in DESeq2.
 
 ## Working Directory
 
@@ -23,6 +23,18 @@ Reference genome annotation:
 `/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff`
 
 The modified GFF file was provided with the course materials to ensure compatibility with read quantification tools.
+
+## Software Version
+
+```bash
+conda activate rnaseq
+
+featureCounts -v
+```
+
+FeatureCounts version: 2.1.1
+
+In this version, the `-p` parameter identifies the input as paired-end sequencing data. Since `--countReadPairs` was not specified in the course-provided script, individual reads rather than paired-end fragments were counted. I retained the counting parameters provided in the course materials.
 
 ## Read Counting
 
@@ -67,6 +79,10 @@ do
     $BAM
 done
 ```
+
+Full path to the submission script:
+
+`/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/featureCounts.qsh`
 
 ### Parameters
 
@@ -117,15 +133,27 @@ ls -lh *.counts.txt
 
 All six count files were successfully generated and were approximately 1.7 MB each.
 
+**Col_0h_rep1**
+
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/Col_0h_rep1.counts.txt`
+
+**Col_0h_rep2**
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/Col_0h_rep2.counts.txt`
 
+**Col_0h_rep3**
+
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/Col_0h_rep3.counts.txt`
+
+**Col_3h_rep1**
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/Col_3h_rep1.counts.txt`
 
+**Col_3h_rep2**
+
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/Col_3h_rep2.counts.txt`
+
+**Col_3h_rep3**
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/03_featureCounts/Col_3h_rep3.counts.txt`
 
@@ -155,6 +183,8 @@ The summary files are located in:
 | Col_3h_rep1 | 51,823,262 | 1,431,592 | 382,630 | 144,229 |
 | Col_3h_rep2 | 54,961,394 | 1,433,007 | 407,537 | 149,958 |
 | Col_3h_rep3 | 48,247,435 | 1,418,732 | 362,385 | 132,741 |
+
+The assigned read counts are approximately twice the number of input read pairs reported by STAR because featureCounts counted individual reads rather than paired-end fragments.
 
 ### Read Assignment Percentages
 
@@ -192,7 +222,7 @@ Less than 1% of the counts in each sample were unassigned due to a lack of annot
 
 Less than 0.3% were unassigned due to ambiguity, indicating that relatively few reads overlapped multiple eligible genes without being assigned to a single gene.
 
-I did not identify any major concerns in the featureCounts results. The consistently high assignment percentages suggest that the reference annotation and counting parameters were appropriate for this dataset. All six samples were retained for differential gene expression analysis.
+I did not identify any major concerns in the featureCounts results. The consistently high assignment percentages suggest that the reference annotation and counting parameters were suitable for this analysis, although high assignment rates alone do not establish that every read was assigned correctly. All six samples were retained for differential gene expression analysis.
 
 ## Preparation for Differential Expression Analysis
 
