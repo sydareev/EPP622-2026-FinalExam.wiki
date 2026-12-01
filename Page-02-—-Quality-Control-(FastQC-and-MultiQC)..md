@@ -9,6 +9,13 @@ conda create -n rnaseq multiqc fastqc star
 conda activate rnaseq
 ```
 
+## Software Versions
+
+- FastQC: 0.13.0
+- MultiQC: 1.35
+
+The software was run within the `rnaseq` Conda environment.
+
 ## FastQC
 
 FastQC was used to assess the quality of the raw sequencing reads before alignment to the reference genome.
