@@ -578,7 +578,7 @@ Overall, the visualization provides additional context for the KEGG enrichment r
 
 Original study:
 
-Ding et al. (2022). The CPK28-NLP7 module integrates cold-induced Ca2+ signals to regulate cold response in Arabidopsis.
+Ding et al. (2022). CPK28-NLP7 module integrates cold-induced Ca2+ signal and transcriptional reprogramming in Arabidopsis.
 
 https://doi.org/10.1126/sciadv.abn7901
 
