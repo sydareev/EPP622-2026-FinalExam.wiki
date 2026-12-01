@@ -122,8 +122,4 @@ The sequence length distribution produced a warning for all files. Read lengths 
 
 ## Decision Regarding Read Trimming
 
-I did not perform additional read trimming because all samples passed the sequence quality and adapter content assessments. The warnings and failures observed were consistent across samples and did not provide sufficient evidence that additional trimming was necessary.
-
-This decision also follows the November 23 update to the exam instructions, which indicated that additional trimming was not necessary for the provided RNA-seq dataset.
-
-The provided reads were therefore used directly for alignment with STAR.
+I did not perform additional trimming because all samples passed the sequence quality and adapter content assessments, and the warnings and failures were consistent across samples. This also follows the November 23 update to the exam instructions. I used the provided reads directly for STAR alignment.
