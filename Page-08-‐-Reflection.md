@@ -22,7 +22,7 @@ I did not identify any major red flags because mapping percentages were high and
 
 The featureCounts results showed that 96.18–96.50% of reads were successfully assigned to genes. Approximately 2.52–2.83% were unassigned due to multimapping, meaning they aligned to multiple genomic locations. Between 0.53% and 0.72% were unassigned due to a lack of eligible annotated features, while 0.26–0.28% were unassigned due to ambiguity, meaning they overlapped multiple eligible genes.
 
-I did not identify any major red flags in these results. Low assignment percentages or unusually high percentages within individual unassigned categories could indicate problems with the reference annotation or counting parameters. The consistently high assignment and mapping percentages across samples supported retaining all six biological replicates for differential expression analysis.
+I did not identify any major red flags in these results. Low assignment percentages or unusually high percentages within individual unassigned categories could indicate problems with the reference annotation or counting parameters. STAR and featureCounts multimapping percentages are not directly comparable because STAR evaluated paired-end input, while featureCounts evaluated individual reads and alignment records within the BAM files. The consistently high assignment and mapping percentages across samples supported retaining all six biological replicates for differential expression analysis.
 
 ## Question 3
 
