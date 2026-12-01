@@ -2,11 +2,7 @@
 
 ## Overview
 
-Following differential gene expression analysis, I performed functional enrichment analysis to investigate the biological processes and pathways associated with changes in gene expression following cold treatment in *Arabidopsis thaliana*.
-
-I performed Gene Ontology (GO) gene set enrichment analysis, Kyoto Encyclopedia of Genes and Genomes (KEGG) overrepresentation analysis, and KEGG gene set enrichment analysis. I also used Pathview to visualize changes in gene expression within a selected KEGG pathway.
-
-These analyses were performed to better understand the biological significance of the differential expression results rather than only identifying individual differentially expressed genes.
+For my additional analysis, I chose to perform functional enrichment to better understand the biological significance of the differential expression results. I performed Gene Ontology (GO) gene set enrichment analysis, KEGG pathway overrepresentation analysis, and KEGG gene set enrichment analysis. I also used Pathview to examine gene expression changes within the plant hormone signal transduction pathway.
 
 ## Working Directory
 
@@ -268,21 +264,13 @@ dotplot(gsea, showCategory=10, split=".sign") +
 
 ### Interpretation
 
-Several of the positively enriched GO terms were associated with responses to environmental stress, including responses to cold, temperature stimuli, hypoxia, and changes in oxygen levels.
+The positive enrichment of genes associated with cold and temperature responses was expected given the treatment used in this experiment.
 
-The significant enrichment of genes associated with responses to cold was expected given the experimental treatment. This supports the biological relevance of the differential expression results.
+I also found the enrichment of hypoxia-related GO terms interesting because it may indicate some overlap between the responses to cold and other environmental stresses. However, this does not mean that the plants experienced hypoxia. Several of the oxygen-related GO terms may also contain overlapping sets of genes.
 
-The enrichment of hypoxia-related GO terms was also interesting. These results may reflect similarities between the transcriptional responses associated with cold stress and other environmental stresses. However, enrichment of these terms does not establish that the plants experienced hypoxia.
+Circadian rhythm was significantly positively enriched, while sulfur compound biosynthesis and structural constituents of the ribosome were significantly negatively enriched. Glucosinolate biosynthesis and sulfate assimilation appeared in the plot but did not meet the adjusted p-value threshold of 0.01.
 
-Several of the oxygen-related GO terms are closely related and may contain overlapping sets of genes. Therefore, they should not necessarily be interpreted as separate biological responses.
-
-Circadian rhythm and rhythmic processes were also significantly positively enriched. This suggests that genes involved in regulating biological rhythms were affected during the three-hour treatment period.
-
-The significantly negatively enriched terms were associated with sulfur compound biosynthesis and structural components of the ribosome. This suggests that changes in sulfur metabolism and protein synthesis-related processes occurred following cold treatment.
-
-Additional negatively enriched terms associated with glucosinolate biosynthesis and sulfate assimilation were displayed in the dot plot but did not meet the adjusted p-value threshold of 0.01.
-
-The terms "activated" and "suppressed" in the figure refer to the direction of enrichment. They do not represent direct measurements of biological process activity.
+The terms "activated" and "suppressed" in the figure refer to the direction of enrichment rather than actual biological process activity.
 
 Output:
 
@@ -302,15 +290,9 @@ ridgeplot(gsea) + labs(x = "enrichment distribution")
 
 ### Interpretation
 
-The ridge plot supported the patterns observed in the GO dot plot.
+The ridge plot showed patterns similar to those in the GO dot plot. Genes associated with cold, temperature, and hypoxia responses generally had positive log2 fold changes, while genes associated with sulfur metabolism and biosynthesis generally had negative log2 fold changes.
 
-Genes associated with responses to hypoxia, cold, and temperature-related processes generally had positive log2 fold change values.
-
-In contrast, genes contributing to several sulfur metabolism and biosynthesis-related GO terms generally had negative log2 fold change values.
-
-The distributions demonstrate that enrichment results are based on the expression patterns of groups of genes rather than changes in the expression of a single gene.
-
-Not all GO terms displayed in the ridge plot were statistically significant after multiple testing correction. I therefore used the adjusted p-values from the exported results table when determining which GO terms were significant.
+Not all GO terms displayed in the plot were significant, so I used the adjusted p-values from the results table to determine significance.
 
 Output:
 
@@ -415,18 +397,11 @@ The background ratios were calculated using the KEGG annotation background. A cu
 
 ### Interpretation
 
-Plant hormone signal transduction was the most significantly overrepresented pathway, with 19 genes represented among the 64 genes included in the mapped query set.
+Plant hormone signal transduction was the most significantly overrepresented pathway, containing 19 of the 64 genes included in the mapped query set.
 
-Plant hormones regulate numerous processes associated with plant growth, development, and responses to environmental stress. The significant overrepresentation of this pathway suggests that changes in hormone signaling-related gene expression were an important component of the response to cold treatment.
+I found the overrepresentation of the plant-pathogen interaction pathway interesting because the plants were exposed to cold rather than a pathogen. There is some overlap between signaling mechanisms involved in biotic and abiotic stress responses, which could explain this result.
 
-Plant-pathogen interaction was also significantly overrepresented.
-
-Although the experiment involved cold treatment rather than pathogen inoculation, some of the signaling mechanisms associated with biotic and abiotic stress responses overlap. Genes associated with calcium signaling, transcriptional regulation, and defense-related responses may therefore also respond to environmental stresses such as cold.
-
-The enrichment of the plant-pathogen interaction pathway does not indicate that the plants were infected by a pathogen.
-
-Because the overrepresentation analysis included both upregulated and downregulated genes, these results do not establish whether either pathway was activated or suppressed overall.
-
+Because this analysis included both upregulated and downregulated genes, I cannot determine whether either pathway was activated or suppressed overall.
 Pathway references:
 
 - [Plant hormone signal transduction (ath04075)](https://www.kegg.jp/pathway/ath04075)
@@ -502,30 +477,13 @@ dotplot(kk2, showCategory=10, split=".sign") +
 
 ### Interpretation
 
-The KEGG GSEA results indicated significant negative enrichment of genes associated with DNA replication, sulfur metabolism, ubiquinone and other terpenoid-quinone biosynthesis, and the ribosome.
+The negative enrichment of genes associated with DNA replication and the ribosome may indicate a decrease in the expression of genes associated with growth and protein synthesis during cold stress. The negative enrichment of sulfur metabolism was also consistent with the GO results.
 
-Negative enrichment of DNA replication and ribosome-associated genes may indicate a reduction in the expression of genes associated with growth and protein synthesis during the response to cold stress.
+Several positively enriched pathways were displayed in the dot plot, but none met the adjusted p-value threshold of 0.05.
 
-The negative enrichment of sulfur metabolism was consistent with the GO enrichment results, in which sulfur compound biosynthesis was also significantly negatively enriched.
+Plant-pathogen interaction was significant in the KEGG overrepresentation analysis but not in the GSEA. This may be due to the differences between the two methods, since overrepresentation analysis used a subset of strongly differentially expressed genes while GSEA used the full ranked gene list.
 
-The results suggest that the cold treatment was associated with changes in both environmental stress responses and metabolic processes.
-
-Some positively enriched pathways were displayed in the KEGG dot plot, including circadian rhythm, galactose metabolism, and plant-pathogen interaction.
-
-However, none of these positively enriched pathways met the adjusted p-value threshold of 0.05.
-
-| Positively Enriched Pathway | NES | Adjusted P-value |
-|---|---:|---:|
-| Circadian rhythm – plant | 1.439 | 0.296744 |
-| Plant-pathogen interaction | 1.436 | 0.131415 |
-| Galactose metabolism | 1.403 | 0.296744 |
-
-These pathways may be of biological interest, but I did not classify them as significantly positively enriched.
-
-Plant-pathogen interaction was significant in the KEGG overrepresentation analysis but not in the KEGG GSEA. This difference is not necessarily contradictory because the two methods evaluate enrichment differently. The overrepresentation analysis evaluated a selected subset of strongly differentially expressed genes, while GSEA evaluated the distribution of pathway-associated genes throughout the ranked gene list.
-
-The dot plot displays selected pathways rather than all returned pathways. For example, the ribosome pathway was statistically significant in the results table but was not displayed in this figure.
-
+The ribosome pathway was significant in the results table even though it was not displayed in the dot plot.
 Output files:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/04_go/KEGG_GSEA_results.csv`
@@ -567,31 +525,11 @@ The resulting figure displayed log2 fold change information on the KEGG plant ho
 
 ### Interpretation
 
-The Pathview visualization demonstrated that changes in gene expression occurred across several plant hormone signaling pathways, including auxin, cytokinin, gibberellin, abscisic acid, ethylene, brassinosteroid, jasmonic acid, and salicylic acid signaling.
+The Pathview figure showed changes in gene expression across several hormone signaling pathways. In the abscisic acid signaling pathway, the PYR/PYL, SnRK2, and ABF nodes were red, while PP2C was green. Changes in expression were also observed in the jasmonic acid and salicylic acid signaling pathways.
 
-Several components of the abscisic acid signaling pathway exhibited positive log2 fold change values, including the PYR/PYL, SnRK2, and ABF nodes. The PP2C node exhibited a negative log2 fold change value.
+I found it particularly interesting that the CPK28 node was red because CPK28 was a major focus of the original study by Ding et al. (2022). However, increased gene expression does not necessarily indicate increased protein activity.
 
-Changes in the expression of these components may be associated with the regulation of plant responses to environmental stress.
-
-The jasmonic acid and salicylic acid signaling pathways also contained components with altered expression. These pathways are commonly associated with plant defense responses, which may help explain the overrepresentation of genes associated with plant-pathogen interaction following cold treatment.
-
-I also observed that the CPK28 node was displayed in red. This was particularly interesting because CPK28 was a major focus of the original study conducted by Ding et al. (2022), which investigated the role of the CPK28-NLP7 module in the response to cold-induced calcium signaling.
-
-However, the expression changes displayed in Pathview do not establish whether CPK28 protein activity increased or whether the regulatory mechanism proposed in the original study was activated.
-
-The Pathview visualization should be interpreted with several limitations in mind. The colors represent mapped log2 fold change values rather than adjusted p-values. Therefore, a colored node is not necessarily associated with statistically significant differential expression.
-
-Some pathway nodes may also represent multiple genes, and the displayed color may summarize their expression values.
-
-The displayed color scale ranges from -1 to +1, meaning that log2 fold change values outside this range are represented by saturated colors. The figure therefore does not distinguish between the magnitudes of all larger expression changes.
-
-Overall, the visualization provides additional context for the KEGG enrichment results by demonstrating how expression changes were distributed among components of the plant hormone signal transduction pathway.
-
-Original study:
-
-Ding et al. (2022). CPK28-NLP7 module integrates cold-induced Ca2+ signal and transcriptional reprogramming in Arabidopsis.
-
-https://doi.org/10.1126/sciadv.abn7901
+The colors in the Pathview figure represent log2 fold changes rather than statistical significance. Some nodes may also represent multiple genes. Because the color scale ranges from -1 to +1, larger fold changes cannot be distinguished from one another beyond these limits.
 
 ### Pathview Output Files
 
