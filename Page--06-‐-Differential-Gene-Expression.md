@@ -55,6 +55,27 @@ setwd("/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/03_deseq2")
 
 getwd()
 ```
+## Software Versions
+
+I verified the software versions using the following commands:
+
+```r
+R.version.string
+
+packageVersion("DESeq2")
+
+packageVersion("EnhancedVolcano")
+
+packageVersion("pheatmap")
+```
+
+| Software | Version |
+|---|---|
+| R | 4.6.0 |
+| DESeq2 | 1.52.0 |
+| EnhancedVolcano | 1.30.0 |
+| pheatmap | 1.0.13 |
+
 
 ## Import featureCounts Results
 
