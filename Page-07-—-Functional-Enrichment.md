@@ -657,18 +657,8 @@ https://github.com/sydareev/EPP622-2026-FinalExam
 
 ## Biological Significance of Functional Enrichment Results
 
-The GO and KEGG enrichment analyses provided additional biological context for the 8,130 significantly differentially expressed genes identified during the DESeq2 analysis.
+The positive enrichment of genes associated with cold and temperature responses was consistent with what I expected from this experiment.
 
-The GO gene set enrichment analysis identified 19 statistically significant GO terms, including 17 positively enriched terms and two negatively enriched terms. The significant positive enrichment of genes associated with responses to cold and temperature stimuli supported the expected biological response to the experimental treatment.
+I also found it interesting that both the GO and KEGG analyses identified negative enrichment of genes associated with sulfur metabolism and ribosome-related processes. The negative enrichment of DNA replication and ribosome-associated genes may indicate a shift away from growth-related processes during cold stress.
 
-The KEGG overrepresentation analysis identified plant hormone signal transduction and plant-pathogen interaction as significantly overrepresented pathways among the strongly differentially expressed genes.
-
-The KEGG gene set enrichment analysis identified four significantly negatively enriched pathways associated with DNA replication, sulfur metabolism, ubiquinone and other terpenoid-quinone biosynthesis, and the ribosome.
-
-The GO and KEGG results were consistent in demonstrating negative enrichment of genes associated with sulfur metabolism and ribosome-related processes.
-
-Taken together, these results suggest that exposure to cold was associated with increased expression of genes involved in environmental stress responses and decreased expression of genes associated with some growth and metabolic processes.
-
-This may reflect a shift in gene expression from normal growth-related processes toward responses associated with environmental stress. However, the enrichment analyses are based on transcriptional changes and do not directly demonstrate changes in protein activity, metabolic activity, or plant growth.
-
-Performing functional enrichment analysis allowed me to identify broader biological patterns that would have been more difficult to recognize by examining individual differentially expressed genes alone.
+These results suggest that cold treatment affected the expression of genes associated with both stress responses and normal growth. However, changes in gene expression alone are not sufficient to establish changes in protein activity, metabolism, or plant growth.
