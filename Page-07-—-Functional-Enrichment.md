@@ -316,6 +316,17 @@ Output:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/04_go/GO_ridgeplot.png`
 
+## Overview
+
+Following differential gene expression analysis, I performed functional enrichment analysis to investigate the biological processes and pathways associated with changes in gene expression following cold treatment in *Arabidopsis thaliana*.
+
+I performed Gene Ontology (GO) gene set enrichment analysis, Kyoto Encyclopedia of Genes and Genomes (KEGG) overrepresentation analysis, and KEGG gene set enrichment analysis. I also used Pathview to visualize changes in gene expression within a selected KEGG pathway.
+
+These analyses were performed to better understand the biological significance of the differential expression results rather than only identifying individual differentially expressed genes.
+
+One limitation of this analysis is that the 0h samples were compared to samples exposed to three hours of cold treatment without a time-matched untreated control. Because of this, I cannot completely distinguish changes in gene expression caused by cold treatment from those associated with the time elapsed between sample collections. This is particularly relevant to the enrichment of GO terms associated with circadian rhythm.
+
+
 ## KEGG Pathway Overrepresentation Analysis
 
 In addition to GO enrichment, I performed KEGG pathway overrepresentation analysis to identify biological pathways containing a greater proportion of strongly differentially expressed genes than expected based on the KEGG annotation background.
