@@ -194,7 +194,7 @@ plotDispEsts(dds)
 
 ### Interpretation
 
-Genes with lower mean counts generally had higher dispersion. The black points are the initial gene-specific estimates, the red line is the fitted trend, and the blue points are the final estimates. Most final estimates were closer to the fitted trend, which helps stabilize dispersion estimates when there is limited information for individual genes.
+Genes with lower mean counts generally had higher dispersion. The black points are the initial gene-wise estimates, the red line is the fitted trend, and the blue points are the final estimates, which were pulled toward the trend. This shrinkage keeps estimates stable for genes with little information.
 
 Output:
 
