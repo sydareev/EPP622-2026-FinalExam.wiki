@@ -4,13 +4,11 @@
 
 **Within your list of top DEGs, what is the log 2 fold expression between normal and cold stress for COR and CBF? (See figure 9 in the paper) Are the COR and CBF up or down regulated in the cold stressed samples? (To answer, look at the top 200 DEGs, not just the top 20. You can check your output csv file.)**
 
-Several COR and CBF genes were among my top 200 differentially expressed genes. CBF2 ranked first with a log2 fold change of 9.4870, and CBF3 ranked 181st with a log2 fold change of 9.6277. Other cold-responsive genes in the top 200 included COR35 (7.4073), ERD10 (2.5118), COR47 (2.2155), COR8.5 (1.9242), and COR78 (1.8550).
+Several COR and CBF genes showed up in my top 200 DEGs. CBF2 ranked first with a log2 fold change of 9.4870, and CBF3 ranked 181st with a log2 fold change of 9.6277. A few other cold-responsive genes also made the top 200: COR35 (7.4073), ERD10 (2.5118), COR47 (2.2155), COR8.5 (1.9242), and COR78 (1.8550). All of them were upregulated in the cold-stressed samples. These values are cold relative to normal, so flipping the comparison would make them all negative.
 
-All of these genes were upregulated in the cold-stressed samples. These values represent cold stress relative to normal conditions, so reversing the comparison would make the log2 fold change values negative.
+CBF1 was also strongly upregulated (log2 fold change of 9.3711), but it ranked 228th, so it didn't make the top 200.
 
-I also found that CBF1 was strongly upregulated, with a log2 fold change of 9.3711, although it ranked 228th and was not among the top 200.
-
-These results are consistent with the cold-response model shown in Figure 9 of Ding et al. (2022). However, since I only compared wild-type plants before and after cold treatment, I cannot determine whether these changes in expression were dependent on CPK28 or NLP7.
+This matches the cold-response model in Figure 9 of Ding et al. (2022). I can't say whether any of these changes depend on CPK28 or NLP7, though, since I only compared wild-type plants before and after cold treatment.
 
 ## Question 2
 
