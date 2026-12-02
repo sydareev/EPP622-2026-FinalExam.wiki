@@ -2,7 +2,7 @@
 
 ## Overview
 
-For my additional analysis, I chose to perform functional enrichment to better understand the biological significance of the differential expression results. I performed Gene Ontology (GO) gene set enrichment analysis, KEGG pathway overrepresentation analysis, and KEGG gene set enrichment analysis. I also used Pathview to examine gene expression changes within the plant hormone signal transduction pathway.
+For my additional analysis, I performed functional enrichment to better understand the biological significance of the differential expression results. I performed Gene Ontology (GO) gene set enrichment analysis, KEGG pathway overrepresentation analysis, and KEGG gene set enrichment analysis. I also used Pathview to examine gene expression changes within the plant hormone signal transduction pathway.
 
 ## Working Directory
 
