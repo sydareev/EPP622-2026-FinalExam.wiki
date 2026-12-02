@@ -14,15 +14,11 @@ This matches the cold-response model in Figure 9 of Ding et al. (2022). I can't 
 
 **Walk through your mapping qc and featureCounts output. From STAR, what fraction of reads mapped uniquely, unmapped, and multimapped? Is anything in those numbers a red flag, and how would you know? For featureCounts, what percent of reads have features (assigned), unassigned due to multimapping, unassigned due to lack of a feature, and unassigned due to abiguity? What do each of these categories mean? Is anything in those numbers a red flag, and how would you know?**
 
-The STAR results showed that 97.29–97.51% of read pairs mapped to a single location, 1.01–1.15% mapped to multiple locations, and 1.48–1.60% did not map successfully.
+The STAR results showed that 97.29–97.51% of read pairs mapped to a single location, 1.01–1.15% mapped to multiple locations, and 1.48–1.60% did not map successfully. Low mapping percentages could indicate poor sequencing quality, contamination, or issues with the reference genome.
 
-I did not see any red flags because the mapping rates were high and consistent across all six samples. Low mapping rates could indicate poor sequencing quality, contamination, or problems with the reference genome.
+For featureCounts, 96.18–96.50% of reads were successfully assigned to genes. Of the total reads, 2.52–2.83% could not be assigned because they mapped to multiple locations, 0.53–0.72% did not overlap an eligible annotated feature, and 0.26–0.28% overlapped multiple eligible genes. Low assignment percentages could indicate issues with the genome annotation or counting parameters.
 
-For featureCounts, 96.18–96.50% of reads were successfully assigned to genes. Between 2.52% and 2.83% were unassigned due to mapping to multiple genomic locations, 0.53–0.72% did not overlap an eligible annotated feature, and 0.26–0.28% overlapped multiple eligible genes and could not be assigned unambiguously.
-
-The high assignment percentages were consistent across samples. I would be concerned if one sample had substantially lower assignment rates or if a large proportion of reads could not be assigned due to problems with the annotation or counting parameters.
-
-The STAR and featureCounts percentages are not directly comparable because STAR evaluated the original paired-end input, while featureCounts counted individual reads from the BAM files. Neither set of results gave me reason to exclude any samples.
+The percentages from STAR and featureCounts are not directly comparable because STAR evaluated read pairs, while featureCounts counted individual reads. However, both programs produced high and consistent percentages across all six samples, so I did not see any red flags or reason to exclude any samples from further analysis.
 
 ## Question 3
 
