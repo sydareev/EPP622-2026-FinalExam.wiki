@@ -632,8 +632,4 @@ https://github.com/sydareev/EPP622-2026-FinalExam
 
 ## Biological Significance of Functional Enrichment Results
 
-The positive enrichment of genes associated with cold and temperature responses was consistent with what I expected from this experiment.
-
-I found it interesting that both GO and KEGG identified negative enrichment of genes associated with sulfur metabolism and ribosome-related processes. The negative enrichment of DNA replication and ribosome-associated genes may also indicate a shift away from growth-related processes during cold stress.
-
-Although these results provide information about the plant's transcriptional response to cold, further experimentation would be needed to determine how these changes affect metabolism, protein activity, and plant growth.
+As expected, genes tied to cold and temperature responses were positively enriched. Both GO and KEGG also showed negative enrichment for sulfur metabolism and ribosome-related genes, and KEGG added DNA replication. Together this may point to a shift away from growth during cold stress, but these are expression changes only, so more experiments would be needed to see how they affect metabolism, protein activity, and growth.
