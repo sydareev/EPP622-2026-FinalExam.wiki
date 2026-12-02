@@ -8,7 +8,7 @@ Several COR and CBF genes showed up in my top 200 DEGs. CBF2 ranked first with a
 
 CBF1 was also strongly upregulated (log2 fold change of 9.3711), but it ranked 228th, so it didn't make the top 200.
 
-This matches the cold-response model in Figure 9 of Ding et al. (2022). I can't say whether any of these changes depend on CPK28 or NLP7, though, since I only compared wild-type plants before and after cold treatment.
+This matches the cold-response model in Figure 9 of Ding et al. (2022). 
 
 ## Question 2
 
