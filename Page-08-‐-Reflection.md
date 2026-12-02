@@ -24,13 +24,11 @@ The percentages from STAR and featureCounts are not directly comparable because 
 
 **Look at your PCA or sample-distance plot. Do the samples group by treatment? If a replicate misbehaves in an RNASeq analysis, what would you do about it in a real project and what are the consequences of dropping it?**
 
-The samples grouped by treatment in the PCA plot, with PC1 explaining 96% of the variation and PC2 explaining 3%. There was more variation among the 0h replicates, but they still grouped separately from the 3h replicates.
+The samples grouped by treatment in the PCA plot. PC1 explained 96% of the variation and PC2 explained 3%. The 0h replicates were more spread out (one sat farther from the other two along PC2), but they still separated from the 3h replicates.
 
-If a replicate did not group with the other samples from its treatment, I would first try to determine why. I would look back at the sequencing quality, mapping statistics, and read assignment percentages and consider whether there could have been an issue with sample preparation or labeling.
+If a replicate didn't cluster with its treatment, I'd check the FastQC results, STAR mapping stats, and featureCounts assignment rates, and consider a sample prep or labeling mix-up. Dropping it would remove a real technical problem, but it lowers statistical power, changes the dispersion estimates, and can alter which genes come out significant. If the sample reflected real biological variation, removing it would bias the results.
 
-Removing a replicate could reduce variability if there was a technical issue with that sample. However, it would also reduce the statistical power of the analysis and could affect dispersion estimates and which genes were identified as significantly differentially expressed. If the sample represented actual biological variation, removing it could bias the results.
-
-Since I only had three biological replicates per treatment, removing one would leave that treatment with two replicates. I did not find any major quality issues that justified removing a sample, so I kept all six samples in my analysis.
+With only three replicates per treatment, removing one would leave two. I found no quality problems big enough to justify that, so I kept all six samples.
 
 ## Question 4
 
