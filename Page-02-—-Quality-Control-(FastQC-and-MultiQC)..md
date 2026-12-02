@@ -112,14 +112,14 @@ The same pattern of FastQC passes, warnings, and failures was observed across al
 
 #### Interpretation
 
-All 12 sequencing files passed the per-base sequence quality, per-sequence quality, and adapter content assessments. This suggests that the reads were of sufficient quality for downstream alignment.
+All 12 sequencing files passed the per-base sequence quality, per-sequence quality, and adapter content assessments, indicating that the reads were of good quality.
 
-The per-base sequence content assessment failed for the forward reads and produced a warning for the reverse reads. Uneven base composition can occur in RNA-seq data due to biases introduced during library preparation.
+The per-base sequence content assessment failed for the forward reads and produced a warning for the reverse reads. This is not uncommon in RNA-seq data due to biases introduced during library preparation.
 
-All files failed the sequence duplication assessment, with duplication levels ranging from approximately 52% to 69%. High duplication levels in RNA-seq data do not necessarily indicate a problem because highly expressed genes are expected to be represented by many similar or identical reads. However, technical duplication cannot be ruled out based on FastQC alone.
+All files failed the sequence duplication assessment, with duplication levels ranging from approximately 52% to 69%. High duplication levels are expected in RNA-seq data because highly expressed genes are represented by more reads, although technical duplication cannot be ruled out.
 
-The sequence length distribution produced a warning for all files. Read lengths ranged from 50 to 150 bp, although the median read length was 150 bp in every file.
+All files received a warning for sequence length distribution. Read lengths ranged from 50 to 150 bp, with a median of 150 bp across all files.
 
 ## Decision Regarding Read Trimming
 
-I did not perform additional trimming because all samples passed the sequence quality and adapter content assessments, and the warnings and failures were consistent across samples. This also follows the November 23 update to the exam instructions. I used the provided reads directly for STAR alignment.
+Because the reads were of good quality and the warnings and failures were consistent across samples, I did not feel that additional trimming was necessary. In accordance with the November 23 update to the exam instructions, I used the provided reads directly for STAR alignment.
