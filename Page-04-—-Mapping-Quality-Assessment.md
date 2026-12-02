@@ -198,14 +198,12 @@ The combined HTML report was approximately 2.2 MB.
 
 ### Interpretation
 
-Samtools reported that 100% of the reads included in the mapping-rate calculation were mapped for all six BAM files. This does not mean that 100% of the original sequencing reads mapped successfully. STAR excluded unmapped reads from these BAM files, so its final alignment reports provide a more appropriate estimate of the overall mapping rate.
+Samtools reported a mapping rate of 100% for all six BAM files. However, STAR excluded unmapped reads from these files, so the STAR alignment reports provide a better representation of the overall mapping rate.
 
-All six samples had properly paired percentages above 99.98%. This indicates that nearly all reads included in this calculation were flagged as properly paired by the aligner.
+All six samples had properly paired percentages above 99.98%, and less than 0.05% of reads had a mapping quality of zero (MQ0). Since mapping quality is assigned differently by different aligners, the MQ0 percentage does not necessarily reflect the overall multimapping rate.
 
-Less than 0.05% of reads in each sample had a mapping quality of zero (MQ0). However, mapping quality values are assigned differently by different aligners, so this percentage should not be interpreted as the overall multimapping rate.
+Mean insert sizes ranged from 293.5 to 300.2 bp and were similar across both treatment groups.
 
-The mean insert size ranged from 293.5 to 300.2 bp and was consistent across both treatment groups.
+MultiQC reported an error rate of zero for all samples. This does not necessarily mean that there were no sequencing errors, as this calculation depends on the information available in the BAM files.
 
-MultiQC also reported an error rate of zero for all samples. I did not interpret this as evidence of error-free sequencing because the calculation depends on the alignment information available in the BAM files.
-
-The STAR and samtools statistics were consistent across all six samples. I did not see any mapping issues that justified excluding a sample from further analysis.
+The results were consistent across all six samples, and I did not see any mapping issues that would justify excluding a sample from further analysis.
