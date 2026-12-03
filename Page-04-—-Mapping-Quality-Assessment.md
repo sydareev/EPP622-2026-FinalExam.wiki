@@ -2,7 +2,7 @@
 
 ## STAR Mapping Statistics
 
-Following alignment, I examined the STAR final alignment reports to determine the proportion of reads that mapped uniquely, mapped to multiple locations, or failed to map to the reference genome.
+After alignment, I examined the STAR final alignment reports.
 
 ### Commands
 
@@ -23,7 +23,6 @@ grep -E 'Number of input reads|Uniquely mapped reads %|% of reads mapped to mult
 | Col_3h_rep2 | 28,472,222 | 97.51 | 1.01 | 1.48 |
 | Col_3h_rep3 | 25,054,679 | 97.29 | 1.15 | 1.56 |
 
-Minor differences in percentage totals are due to rounding.
 
 ### Interpretation
 
@@ -205,5 +204,3 @@ All six samples had properly paired percentages above 99.98%, and less than 0.05
 Mean insert sizes ranged from 293.5 to 300.2 bp and were similar across both treatment groups.
 
 MultiQC reported an error rate of zero for all samples. This does not necessarily mean that there were no sequencing errors, as this calculation depends on the information available in the BAM files.
-
-The results were consistent across all six samples, and I did not see any mapping issues that would justify excluding a sample from further analysis.
