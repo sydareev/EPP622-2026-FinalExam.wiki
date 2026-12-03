@@ -131,7 +131,6 @@ head(count_matrix)
 | gene-AT1G01040 | 2028 | 2213 | 1900 | 2223 | 2380 | 2036 |
 | gene-AT1G03993 | 0 | 0 | 2 | 4 | 3 | 2 |
 
-The resulting count matrix contained 33,245 gene entries and six sample columns.
 
 ## Construct Sample Metadata
 
@@ -259,7 +258,7 @@ This transformation reduces the dependence of variance on mean expression.
 
 ### Interpretation
 
-PC1 explained 96% of the variation and clearly separated the 0h and 3h samples. PC2 explained 3% of the variation. One 0h replicate was more separated from the other two along PC2, but all samples grouped by treatment along PC1. I did not see any outliers that justified removing a sample.
+PC1 explained 96% of the variation and clearly separated the 0h and 3h samples. PC2 explained 3% of the variation. One 0h replicate was more separated from the other two along PC2, but all samples grouped by treatment along PC1.
 
 Output:
 
@@ -432,7 +431,7 @@ I centered the variance-stabilized values by subtracting each gene's mean expres
 
 ### Interpretation
 
-The replicates clustered by treatment, as they did in the PCA. Of the 20 genes in the heatmap, 19 had higher expression at 3h. AT1G04770 was the only gene that showed the opposite pattern.
+The replicates clustered by treatment, as they did in the PCA. 19 of the 20 genes in the heatmap had higher expression at 3h. AT1G04770 was the only gene that showed the opposite pattern.
 
 Output:
 
@@ -606,8 +605,6 @@ https://github.com/sydareev/EPP622-2026-FinalExam
 
 ## Identification of Cold-Responsive Genes
 
-For Question 1 of the reflection, I selected the top 200 DEGs using the same ranking as above.
-
 ```r
 setwd("/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/03_deseq2")
 
@@ -648,8 +645,6 @@ cold_results <- data.frame(
 
 print(cold_results, row.names = FALSE)
 ```
-
-I discuss these results in Question 1 on Page 08.
 
 ## Summary
 
