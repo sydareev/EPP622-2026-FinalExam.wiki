@@ -2,7 +2,7 @@
 
 ## Overview
 
-Following alignment, I used featureCounts to determine the number of reads associated with each gene in the reference genome annotation. These counts were then used as input for differential gene expression analysis in DESeq2.
+After alignment, I used featureCounts to determine the number of reads associated with each gene in the reference genome annotation. These counts were then used as input for differential gene expression analysis in DESeq2.
 
 ## Working Directory
 
@@ -22,7 +22,7 @@ Reference genome annotation:
 
 `/lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/genomic_modified.gff`
 
-The modified GFF file was provided with the course materials to ensure compatibility with read quantification tools.
+The modified GFF file was given the course materials to ensure compatibility with read quantification tools.
 
 ## Software Version
 
@@ -36,7 +36,7 @@ FeatureCounts version: 2.1.1
 
 ## Environment Setup
 
-I installed Subread, which includes featureCounts, within the existing `rnaseq` Conda environment on November 19, 2026.
+I installed Subread, which includes featureCounts, within the existing `rnaseq` Conda environment.
 
 ```bash
 conda activate rnaseq
@@ -120,13 +120,11 @@ sed -i 's|%Aligned.sortedByCoord.out.bam|%.Aligned.sortedByCoord.out.bam|' featu
 cat featureCounts.qsh
 ```
 
-The sample name modification removed the additional period that would otherwise have been included in the output filenames. This ensured that the sample names would be compatible with the metadata extraction performed later in DESeq2.
+The sample name modification removed the additional period that would have been included in the output filenames. This made sure that the sample names would be compatible with the metadata extraction performed later in DESeq2.
 
 All read counting parameters from the original course script were retained.
 
 ## Job Submission
-
-After confirming that all six STAR alignments had completed successfully, I submitted the featureCounts job.
 
 ```bash
 sbatch featureCounts.qsh
@@ -141,8 +139,6 @@ ls -lh *.counts.txt
 ```
 
 ## Output Files
-
-All six count files were successfully generated and were approximately 1.7 MB each.
 
 **Col_0h_rep1**
 
@@ -195,7 +191,7 @@ The summary files are located in:
 | Col_3h_rep2 | 54,961,394 | 1,433,007 | 407,537 | 149,958 |
 | Col_3h_rep3 | 48,247,435 | 1,418,732 | 362,385 | 132,741 |
 
-The assigned read counts are approximately twice the number of input read pairs reported by STAR because featureCounts counted individual reads rather than paired-end fragments.
+The assigned read counts are approximately 2x the number of input read pairs reported by STAR because featureCounts counted individual reads rather than paired-end fragments.
 
 ### Read Assignment Percentages
 
@@ -210,7 +206,7 @@ I calculated the percentage for each assignment category by dividing the count i
 | Col_3h_rep2 | 96.50 | 2.52 | 0.72 | 0.26 |
 | Col_3h_rep3 | 96.18 | 2.83 | 0.72 | 0.26 |
 
-All other unassigned categories reported by featureCounts had counts of zero. Minor differences in percentage totals are due to rounding.
+All other unassigned categories reported by featureCounts had counts of zero. 
 
 These percentages are based on the featureCounts summary totals rather than the original number of sequencing read pairs reported by STAR.
 
@@ -228,6 +224,7 @@ These percentages are based on the featureCounts summary totals rather than the 
 Over 96% of reads were assigned to genes in all six samples. Multimapping accounted for most of the unassigned reads, while less than 1% were unassigned due to a lack of features and less than 0.3% were unassigned due to ambiguity.
 
 The assignment percentages were consistent across samples, and I did not identify any major concerns. All six samples were retained for differential expression analysis.
+
 ## Preparation for Differential Expression Analysis
 
 The individual featureCounts files were subsequently imported into R and combined into a single count matrix containing 33,245 gene entries and six sample columns.
@@ -235,5 +232,3 @@ The individual featureCounts files were subsequently imported into R and combine
 The combined raw count matrix was saved as:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/03_deseq2/raw_count_matrix.csv`
-
-The construction of this matrix and the subsequent differential gene expression analysis are described in the next section.
