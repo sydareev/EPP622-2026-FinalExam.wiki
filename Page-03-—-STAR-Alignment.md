@@ -2,7 +2,7 @@
 
 ## Setup
 
-STAR was used to align the paired-end RNA-seq reads to the *Arabidopsis thaliana* TAIR10.1 reference genome. STAR is a splice-aware aligner that can account for reads spanning exon-exon junctions.
+STAR was used to align the paired-end RNA-seq reads to the *Arabidopsis thaliana* TAIR10.1 reference genome. 
 
 ### Working Directory and Environment
 
@@ -32,7 +32,7 @@ Genome annotation:
 
 ## STAR Genome Indexing
 
-Before aligning the reads, I generated an index of the reference genome using STAR. The genome annotation was also supplied during index generation to provide information about known splice junctions.
+Before aligning the reads, I generated an index of the reference genome using STAR. 
 
 ### Script: star_index.qsh
 
@@ -95,15 +95,13 @@ The genome index was successfully generated and verified using:
 ls -lh Star_index
 ```
 
-The resulting index directory was approximately 1.6 GB.
-
 Full path to the STAR genome index:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/Star_index/`
 
 ## Paired-End Read Alignment
 
-Following genome indexing, I aligned the six paired-end RNA-seq samples to the reference genome. A loop was used to identify the forward and reverse read files for each sample and generate a coordinate-sorted BAM file.
+After genome indexing, I aligned the six paired-end RNA-seq samples to the reference genome. A loop was used to identify the forward and reverse read files for each sample and generate a coordinate-sorted BAM file.
 
 ### Script: mapping.qsh
 
@@ -192,7 +190,7 @@ sbatch mapping_retry.qsh
 squeue --me
 ```
 
-The only changes to the original alignment script were the job name and the samples included in the loop. All alignment parameters remained unchanged.
+The only changes to the original alignment script were the job name and the samples included in the loop. 
 
 I verified that the retry job completed successfully using:
 
@@ -257,4 +255,4 @@ STAR also generated a `Log.final.out` file for each sample containing alignment 
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/`
 
-All six BAM files and final alignment reports were present. I examined the mapping statistics on Page 04 to further assess alignment quality.
+All six BAM files and final alignment reports were present.
