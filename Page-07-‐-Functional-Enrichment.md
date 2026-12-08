@@ -372,7 +372,7 @@ kegg_results[, c("ID", "Description", "GeneRatio",
 
 Although 568 genes were supplied to the analysis, the reported gene ratio denominator was 64. This indicates that only 64 of the submitted genes were represented in the mapped query set used for the KEGG pathway analysis.
 
-The background ratios were calculated using the KEGG annotation background. A custom background containing all genes tested for differential expression was not specified in the original course workflow.
+The background ratios were calculated using the KEGG annotation background.
 
 ### Interpretation
 
@@ -456,8 +456,6 @@ The negative enrichment of genes associated with DNA replication and the ribosom
 Several positively enriched pathways were displayed in the dot plot, but none met the adjusted p-value threshold of 0.05.
 
 Plant-pathogen interaction was significant in the KEGG overrepresentation analysis but not in the GSEA. This may be due to the differences between the two methods, since overrepresentation analysis used a subset of strongly differentially expressed genes while GSEA used the full ranked gene list.
-
-The ribosome pathway was significant in the results table even though it was not displayed in the dot plot.
 
 Output files:
 
