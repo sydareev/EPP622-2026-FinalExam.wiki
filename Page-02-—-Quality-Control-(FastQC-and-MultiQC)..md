@@ -122,4 +122,4 @@ All files received a warning for sequence length distribution. Read lengths rang
 
 ## Decision Regarding Read Trimming
 
-Since the reads were of good quality and the warnings and failures were consistent across samples, I did not feel like additional trimming was necessary. In accordance with the November 23 update to the exam instructions, I used the provided reads directly for STAR alignment.
+I decided not to trim the reads because all 12 FASTQ files passed the sequence quality and adapter content checks. The same warnings and failures were observed across all six samples. This also follows the November 23 update to the exam instructions, which stated that additional trimming was not necessary for this dataset. I used the provided reads directly for alignment with STAR.
