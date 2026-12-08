@@ -87,7 +87,7 @@ cat /lustre/isaac24/proj/UTK0505/module4_rnaseq_data/data/reference/data_summary
 
 | Reference Information | Description |
 |---|---|
-| Organism | *Arabidopsis thaliana* |
+| Organism | *_Arabidopsis thaliana_* |
 | Ecotype | Columbia |
 | Assembly | TAIR10.1 |
 | Assembly accession | GCA_000001735.2 |
