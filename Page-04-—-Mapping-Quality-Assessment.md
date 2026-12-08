@@ -28,7 +28,7 @@ grep -E 'Number of input reads|Uniquely mapped reads %|% of reads mapped to mult
 
 All six samples had unique mapping rates above 97%, with relatively little variation between biological replicates or treatment groups.
 
-Approximately 1% of reads mapped to multiple locations in the reference genome. Multimapping can occur when reads originate from repetitive regions or genes with similar sequences.
+About 1% of reads mapped to multiple locations in the reference genome. Multimapping can occur when reads originate from repetitive regions or genes with similar sequences.
 
 Between 1.48% and 1.60% of reads failed to map. At the reported precision, all unmapped reads were classified by STAR as too short, meaning that their alignments did not meet the required alignment length or score criteria. This does not necessarily mean that the original sequencing reads were too short.
 
@@ -181,8 +181,6 @@ MultiQC general statistics:
 MultiQC data directory:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/02_star/04_mapping_qc/multiqc_mapping/multiqc_data/`
-
-The combined HTML report was approximately 2.2 MB.
 
 ### Samtools Mapping Summary
 
