@@ -172,7 +172,7 @@ gsea <- gseGO(geneList = gene_list,
 | OrgDb | org.At.tair.db | Arabidopsis functional annotation database |
 | pAdjustMethod | BH | Benjamini-Hochberg multiple testing correction |
 
-R reported a warning that approximately 8.15% of the values in the ranked gene list were tied. Genes with identical ranking values may be ordered arbitrarily, which could affect some enrichment results. I retained the ranking method provided in the course workflow.
+R reported a warning that approximately 8.15% of the values in the ranked gene list were tied. Genes with identical ranking values may be ordered arbitrarily, which could affect some enrichment results. 
 
 ## GO Enrichment Results
 
@@ -260,9 +260,7 @@ The positive enrichment of genes associated with cold and temperature responses 
 
 I also found the enrichment of hypoxia-related GO terms interesting because it may indicate some overlap between the responses to cold and other environmental stresses. However, this does not mean that the plants experienced hypoxia. Several of the oxygen-related GO terms may also contain overlapping sets of genes.
 
-Circadian rhythm was significantly positively enriched, while sulfur compound biosynthesis and structural constituents of the ribosome were significantly negatively enriched. Glucosinolate biosynthesis and sulfate assimilation appeared in the plot but did not meet the adjusted p-value threshold of 0.01.
-
-The terms "activated" and "suppressed" in the figure refer to the direction of enrichment rather than actual biological process activity.
+Circadian rhythm was significantly positively enriched, while sulfur compound biosynthesis and structural constituents of the ribosome were significantly negatively enriched. 
 
 Output:
 
@@ -298,7 +296,7 @@ Since I compared the 0h and 3h cold-treated samples without an untreated 3h cont
 
 I performed KEGG overrepresentation analysis to identify pathways containing more strongly differentially expressed genes than expected based on the KEGG annotation background.
 
-Unlike GSEA, this analysis used only genes that met both an adjusted p-value threshold and a minimum absolute log2 fold change threshold.
+Unlike GSEA, this analysis only used genes that met an adjusted p-value threshold and a minimum absolute log2 fold change threshold.
 
 ### Identify KEGG Organism
 
@@ -308,7 +306,7 @@ kegg_species <- clusterProfiler:::kegg_species_data()
 ath <- search_kegg_organism("ath", by='kegg_code')
 ```
 
-The KEGG organism code `ath` corresponds to *Arabidopsis thaliana*.
+The KEGG organism code `ath` corresponds to *_Arabidopsis thaliana_*.
 
 ### Filter Differential Expression Results
 
@@ -407,7 +405,7 @@ summary(as.data.frame(kk2))
 
 ### KEGG GSEA Results
 
-I examined the exported results to determine which pathways remained significant after multiple testing correction.
+I examined the exported results to figure out which pathways remained significant after multiple testing correction.
 
 ```r
 kegg_gsea_results <- read.csv("KEGG_GSEA_results.csv")
@@ -467,7 +465,6 @@ Output files:
 
 I selected the plant hormone signal transduction pathway for Pathview because it was the most significantly overrepresented pathway in my KEGG results.
 
-I retained the organism information included in the course workflow.
 
 ```r
 korg <- cbind("ktax.id" = "T00041",
