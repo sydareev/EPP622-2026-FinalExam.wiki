@@ -116,7 +116,7 @@ All 12 sequencing files passed the per-base sequence quality, per-sequence quali
 
 The per-base sequence content assessment failed for the forward reads and produced a warning for the reverse reads. This is not uncommon in RNA-seq data due to biases introduced during library preparation.
 
-All files failed the sequence duplication assessment, with duplication levels ranging from approximately 52% to 69%. High duplication levels are expected in RNA-seq data because highly expressed genes are represented by more reads, but technical duplication cannot be ruled out.
+All files failed the sequence duplication assessment, with duplication levels ranging from approximately 52% to 69%. High duplication levels are expected in RNA-seq data because highly expressed genes are represented by more reads, but technical duplication can't be ruled out.
 
 All files received a warning for sequence length distribution. Read lengths ranged from 50 to 150 bp, with a median of 150 bp across all files.
 
