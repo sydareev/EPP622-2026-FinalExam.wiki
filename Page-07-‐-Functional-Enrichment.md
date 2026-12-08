@@ -292,7 +292,7 @@ Output:
 
 ### Limitation
 
-One limitation of this analysis is that the 0h samples were compared to samples exposed to three hours of cold treatment without a time-matched untreated control. Because of this, I cannot completely distinguish changes in gene expression caused by cold treatment from those associated with the time elapsed between sample collections. This is particularly relevant to the enrichment of GO terms associated with circadian rhythm.
+Since I compared the 0h and 3h cold-treated samples without an untreated 3h control, I can't determine whether all of the changes in gene expression were due to cold stress or simply the time between sample collections. This could help explain the enrichment of circadian rhythm-related GO terms.
 
 ## KEGG Pathway Overrepresentation Analysis
 
@@ -380,7 +380,7 @@ Plant hormone signal transduction was the most significantly overrepresented pat
 
 I found the overrepresentation of the plant-pathogen interaction pathway interesting because the plants were exposed to cold rather than a pathogen. There is some overlap between signaling mechanisms involved in biotic and abiotic stress responses, which could explain this result.
 
-Because this analysis included both upregulated and downregulated genes, I cannot determine whether either pathway was activated or suppressed overall.
+Because this analysis included both upregulated and downregulated genes, I can't determine whether either pathway was activated or suppressed overall.
 
 Pathway references:
 
@@ -502,7 +502,7 @@ The Pathview figure showed changes in gene expression across several hormone sig
 
 I found it particularly interesting that the CPK28 node was red because CPK28 was a major focus of the original study by Ding et al. (2022). However, increased gene expression does not necessarily indicate increased protein activity.
 
-The colors in the Pathview figure represent log2 fold changes rather than statistical significance. Some nodes may also represent multiple genes. Because the color scale ranges from -1 to +1, larger fold changes cannot be distinguished from one another beyond these limits.
+The colors in the Pathview figure represent log2 fold changes rather than statistical significance. Some nodes may also represent multiple genes. Because the color scale ranges from -1 to +1, larger fold changes can't be distinguished from one another beyond these limits.
 
 Original study:
 
