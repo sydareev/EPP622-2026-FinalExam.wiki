@@ -345,8 +345,6 @@ I applied the 0.05 cutoff to the original `results(dds)` output, which used the 
 | Upregulated at 3h | 4,286 |
 | Downregulated at 3h | 3,844 |
 
-Approximately 52.7% of the significant genes were upregulated and 47.3% were downregulated following cold treatment.
-
 The significant differential expression results were saved as:
 
 `/lustre/isaac24/proj/UTK0505/sydareev/rnaseq/03_deseq2/star_featurecounts_sig_results.csv`
@@ -648,4 +646,4 @@ print(cold_results, row.names = FALSE)
 
 ## Summary
 
-I identified 8,130 significant DEGs at an adjusted p-value below 0.05. Of these, 4,286 were upregulated and 3,844 were downregulated at 3h. I used these results for the functional enrichment analyses on Page 07.
+I identified 8,130 significant DEGs at an adjusted p-value below 0.05. Of these, 4,286 were upregulated and 3,844 were downregulated at 3h. The full DESeq2 results table was used as input for the functional enrichment analyses on Page 07.
