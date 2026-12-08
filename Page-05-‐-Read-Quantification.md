@@ -227,7 +227,7 @@ The assignment percentages were consistent across samples, and I did not identif
 
 ## Preparation for Differential Expression Analysis
 
-The individual featureCounts files were subsequently imported into R and combined into a single count matrix containing 33,245 gene entries and six sample columns.
+I imported the individual featureCounts files into R and combined them into a single count matrix containing 33,245 gene entries and six sample columns.
 
 The combined raw count matrix was saved as:
 
