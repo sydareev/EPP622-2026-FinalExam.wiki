@@ -8,13 +8,12 @@ Several COR and CBF genes showed up in my top 200 DEGs. CBF2 ranked first with a
 
 CBF1 was also strongly upregulated (log2 fold change of 9.3711), but it ranked 228th, so it didn't make the top 200.
 
-This matches the cold-response model in Figure 9 of Ding et al. (2022). 
 
 ## Question 2
 
 **Walk through your mapping qc and featureCounts output. From STAR, what fraction of reads mapped uniquely, unmapped, and multimapped? Is anything in those numbers a red flag, and how would you know? For featureCounts, what percent of reads have features (assigned), unassigned due to multimapping, unassigned due to lack of a feature, and unassigned due to abiguity? What do each of these categories mean? Is anything in those numbers a red flag, and how would you know?**
 
-The STAR results showed that 97.29–97.51% of read pairs mapped to a single location, 1.01–1.15% mapped to multiple locations, and 1.48–1.60% did not map successfully. Low mapping percentages could indicate poor sequencing quality, contamination, or issues with the reference genome.
+STAR results showed that 97.29–97.51% of read pairs mapped to a single location, 1.01–1.15% mapped to multiple locations, and 1.48–1.60% did not map successfully. Low mapping percentages could indicate poor sequencing quality, contamination, or issues with the reference genome.
 
 For featureCounts, 96.18–96.50% of reads were successfully assigned to genes. Of the total reads, 2.52–2.83% could not be assigned because they mapped to multiple locations, 0.53–0.72% did not overlap an eligible annotated feature, and 0.26–0.28% overlapped multiple eligible genes. Low assignment percentages could indicate issues with the genome annotation or counting parameters.
 
@@ -28,7 +27,7 @@ The samples grouped by treatment in the PCA plot. PC1 explained 96% of the varia
 
 If a replicate didn't cluster with its treatment, I'd check the FastQC results, STAR mapping stats, and featureCounts assignment rates, and consider a sample prep or labeling mix-up. Dropping it would remove a real technical problem, but it lowers statistical power, changes the dispersion estimates, and can alter which genes come out significant. If the sample reflected real biological variation, removing it would bias the results.
 
-With only three replicates per treatment, removing one would leave two. I found no quality problems big enough to justify that, so I kept all six samples.
+With only three replicates per treatment, removing one would leave two. I didn't find any quality issues big enough to justify that, so I kept all six samples.
 
 ## Question 4
 
@@ -39,8 +38,6 @@ In this analysis, I used the modified GFF annotation provided in the course mate
 If the proportion of intronic reads differed between the 0h and 3h samples, including those reads could affect the estimated differences in gene expression. Counting only reads associated with annotated exons could therefore produce different counts for some genes.
 
 Since DESeq2 uses these counts to determine whether genes are differentially expressed, changing which reads are assigned to a gene could affect its log2 fold change, dispersion estimate, and adjusted p-value. This could result in a gene being considered significantly differentially expressed using one counting approach but not another.
-
-I retained the annotation and counting parameters used in the course lab, so I did not directly compare the results of these two approaches.
 
 ## Reference
 
